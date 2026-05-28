@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="ソートアルゴリズムをインタラクティブに可視化する教育ツール。バブル、選択、挿入、マージ、クイックソートに対応。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <title>sort-viz — ソートアルゴリズム可視化</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><span class="icon">📊</span> sort-viz</h1>
+      <p class="subtitle">ソートアルゴリズムを視覚で理解する</p>
+    </header>
+
+    <main>
+      <!-- コントロールパネル -->
+      <section class="controls">
+        <div class="control-group">
+          <label for="algo-select">アルゴリズム</label>
+          <select id="algo-select">
+            <option value="bubble">バブルソート（O(n²)）</option>
+            <option value="selection">選択ソート（O(n²)）</option>
+            <option value="insertion">挿入ソート（O(n²)）</option>
+            <option value="merge">マージソート（O(n log n)）</option>
+            <option value="quick" selected>クイックソート（O(n log n)）</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="array-size">要素数: <span id="size-display">20</span></label>
+          <input type="range" id="array-size" min="5" max="100" value="20">
+        </div>
+
+        <div class="control-group">
+          <label for="speed">速度: <span id="speed-display">中</span></label>
+          <input type="range" id="speed" min="1" max="10" value="5">
+        </div>
+
+        <div class="control-group radio-group">
+          <span class="label-text">モード</span>
+          <label class="radio-label">
+            <input type="radio" name="mode" value="auto" id="mode-auto" checked> 自動再生
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="mode" value="step" id="mode-step"> ステップ実行
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-generate" class="btn btn-secondary">🔄 再生成</button>
+          <button id="btn-manual" class="btn btn-secondary">✏️ 手動入力</button>
+          <button id="btn-start" class="btn btn-primary">▶ 開始</button>
+          <button id="btn-pause" class="btn btn-warning" disabled>⏸ 一時停止</button>
+          <button id="btn-step" class="btn btn-secondary" disabled>➡ ステップ</button>
+          <button id="btn-reset" class="btn btn-danger" disabled>⏹ リセット</button>
+        </div>
+      </section>
+
+      <!-- 可視化領域 -->
+      <section class="visualization">
+        <div class="bars-container" id="bars-container"></div>
+        <div class="status-bar">
+          <span id="status-text">準備完了 — 「開始」を押してソートを実行</span>
+          <span id="comparisons-display">比較: 0</span>
+          <span id="swaps-display">交換: 0</span>
+        </div>
+      </section>
+
+      <!-- 計算量表示 -->
+      <section class="complexity-info" id="complexity-info">
+        <h2>⏱ 計算量</h2>
+        <div class="complexity-grid">
+          <div class="complexity-card">
+            <span class="complexity-label">時間計算量（平均）</span>
+            <span class="complexity-value" id="time-avg">O(n log n)</span>
+          </div>
+          <div class="complexity-card">
+            <span class="complexity-label">時間計算量（最悪）</span>
+            <span class="complexity-value" id="time-worst">O(n²)</span>
+          </div>
+          <div class="complexity-card">
+            <span class="complexity-label">空間計算量</span>
+            <span class="complexity-value" id="space-complexity">O(log n)</span>
+          </div>
+          <div class="complexity-card">
+            <span class="complexity-label">安定性</span>
+            <span class="complexity-value" id="stability">不安定</span>
+          </div>
+        </div>
+        <p class="complexity-description" id="complexity-desc">
+          ピボットを基準に配列を分割し、再帰的にソート。平均的に高速だが、最悪ケースで O(n²) となる。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>sort-viz — 教育のためのソート可視化ツール</p>
+      <p class="support">
+        <a href="https://ko-fi.com/" target="_blank" rel="noopener">☕ Ko-fi で支援</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
